@@ -12,4 +12,7 @@ export class GiocatoreService {
     getGiocatori(): Observable<Giocatore[]> {
     return this.http.get<Giocatore[]>(this.url);
     }
+    getGiocatore(id: number): Observable<Giocatore> {
+    return this.http.get<Giocatore>(`${this.url}/${id}`);
+    }
 }
