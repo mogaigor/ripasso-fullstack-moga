@@ -1,1 +1,9 @@
-<p>quintetto works!</p>
+@for (g of quintetto.giocatori; track $index) {
+  <p>{{ g.nome }} – {{ g.valutazione_fanta | number:'1.1-1' }}</p>
+} @empty { <p>Quintetto vuoto</p> }
+<p>Totale: {{ quintetto.totale | number:'1.1-1' }}</p>
+<input [(ngModel)]="utente" placeholder="Cognome">
+<button (click)="conferma()"
+        [disabled]="quintetto.giocatori.length === 0 || !utente">
+  Conferma iscrizione</button>
+<p>{{ esito() }}</p>

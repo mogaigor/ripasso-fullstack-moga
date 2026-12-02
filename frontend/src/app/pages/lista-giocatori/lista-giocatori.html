@@ -8,6 +8,7 @@
       <h3>{{ g.nome }}</h3>
       <p>{{ g.valutazione_fanta }}</p>
       <a [routerLink]="['/giocatore', g.id]">Vedi dettaglio</a>
+      <button (click)="quintetto.aggiungi(g)">Aggiungi al quintetto</button>
     </div>
   } @empty { <p>Nessun giocatore</p> }
 }

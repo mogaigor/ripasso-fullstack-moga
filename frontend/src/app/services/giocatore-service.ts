@@ -15,4 +15,8 @@ export class GiocatoreService {
     getGiocatore(id: number): Observable<Giocatore> {
     return this.http.get<Giocatore>(`${this.url}/${id}`);
     }
+      creaIscrizione(o: { utente: string; totale: number; giocatori: number[] })
+      : Observable<{ id: number }> {
+    return this.http.post<{ id: number }>('/api/iscrizioni', o);
+    }
 }

@@ -1,1 +1,1 @@
-SELECT * FROM righe_iscrizione
+SELECT * FROM righe_iscrizione;

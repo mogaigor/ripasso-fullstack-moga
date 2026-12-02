@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { GiocatoreService } from '../../services/giocatore-service';
 import { Giocatore } from '../../models/giocatore.model';
+import { QuintettoService } from '../../services/quintetto-service';
 
 @Component({
   imports: [RouterLink],
@@ -14,7 +15,7 @@ export class DettaglioGiocatore implements OnInit {
   private service = inject(GiocatoreService);
   giocatore = signal<Giocatore | null>(null);
   errore = signal('');
-
+  quintetto = inject(QuintettoService);
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.service.getGiocatore(id).subscribe({
