@@ -1,0 +1,9 @@
+@if (giocatore(); as g) {
+  <h2>{{ g.nome }}</h2>
+  <p>Media: {{ g.media }}</p>
+  <p>Valutazione fanta: {{ g.valutazione_fanta }}</p>
+  <button (click)="quintetto.aggiungi(g)">Aggiungi al quintetto</button>
+} @else if (errore()) {
+  <p>{{ errore() }}</p>
+}
+<a routerLink="/">← Torna ai giocatori</a>
